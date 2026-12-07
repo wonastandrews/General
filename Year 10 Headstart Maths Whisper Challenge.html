@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 10 Headstart Maths Whisper Challenge</title>
+<style>
+:root{--ink:#14302b;--muted:#5f7470;--paper:#f4f9f7;--card:#fff;--teal:#0f8a74;--teal2:#e3f5f0;--gold:#f0b83e;--line:#dfeae6;--green:#17845d;--red:#c94c55}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e6f6f1,#f7fbfa 55%,#fff6e6);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 48px}.hero{text-align:center;margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:800;color:var(--teal)}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:9px 0}.subtitle{color:var(--muted);max-width:650px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 35px #1a4a4010;margin:16px 0}.panel h2{margin:0 0 14px;font-size:1.2rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:.88rem;font-weight:750;margin-bottom:7px}.field select,.field input{width:100%;border:1px solid #c8d9d4;border-radius:11px;padding:12px 13px;font:inherit;background:white;color:var(--ink)}.hint{font-size:.8rem;color:var(--muted);margin-top:6px}
+button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer;transition:.15s transform,.15s opacity}button:hover{transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:var(--teal);color:white}.secondary{background:var(--teal2);color:var(--teal)}.ghost{background:#f0f4f3;color:var(--ink)}.gold{background:#fff2d2;color:#805700}.danger{background:#ffebed;color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.team-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.team-inputs input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.hidden{display:none!important}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.round-pill{background:#e8f3f0;color:#2f5a52;padding:7px 11px;border-radius:999px;font-weight:800;font-size:.83rem}.word-card{background:linear-gradient(135deg,#0d4a42,#13806c);color:white;text-align:center;border-radius:18px;padding:28px 18px;margin:18px 0}.word-label{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#bfeee3;font-weight:800}.word{font-size:clamp(2rem,6vw,3.6rem);font-weight:850;letter-spacing:.01em;margin:12px 0;overflow-wrap:anywhere}.word-note{color:#d6f4ec;font-size:.92rem}.masked{font-size:1.2rem;color:#d6f4ec;font-weight:700;letter-spacing:.03em}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.team{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}.team.active{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal2)}.team-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.team-name{font-weight:800}.score{font-size:1.8rem;font-weight:850;color:var(--teal);font-variant-numeric:tabular-nums}.team-buttons{display:flex;gap:7px;margin-top:10px}.team-buttons button{flex:1;padding:8px 5px;font-size:.84rem}
+.status{background:#f3f8f6;border-radius:12px;padding:12px 14px;color:#465c57;font-size:.92rem}.status strong{color:var(--ink)}.small{font-size:.82rem;color:var(--muted)}.divider{height:1px;background:var(--line);margin:17px 0}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
+@media(max-width:620px){.grid,.team-inputs{grid-template-columns:1fr}.panel{padding:17px}.wrap{padding:20px 12px 36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Year 10 Headstart Mathematics</div>
+    <h1>Maths Whisper Challenge</h1>
+    <p class="subtitle">Act it out, pass it down the line, and see if your mathematical message survives the journey to Year 10!</p>
+  </header>
+
+  <section class="panel" id="setup">
+    <h2>1. Set up your teams</h2>
+    <div class="grid">
+      <div class="field"><label for="teamCount">Number of teams</label>
+        <select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </div>
+      <div class="field"><label for="difficulty">Word difficulty</label>
+        <select id="difficulty"><option value="easy">Easy · 1 point</option><option value="medium" selected>Intermediate · 2 points</option><option value="hard">Challenge · 3 points</option><option value="mixed">Mixed · random difficulty</option></select>
+      </div>
+    </div>
+    <div class="hint">Choose how many teams will play, then give each team a name.</div>
+    <div class="team-inputs" id="teamNames"></div>
+    <div class="actions"><button class="primary" id="startBtn">Start the game</button></div>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="game-top">
+      <h2 style="margin:0">2. Play a round</h2>
+      <span class="round-pill" id="roundLabel">ROUND 1</span>
+    </div>
+    <div class="grid" style="margin-top:15px">
+      <div class="field"><label for="activeTeam">Team taking this turn</label><select id="activeTeam"></select></div>
+      <div class="field"><label for="roundDifficulty">Difficulty for this word</label><select id="roundDifficulty"><option value="easy">Easy · 1 point</option><option value="medium">Intermediate · 2 points</option><option value="hard">Challenge · 3 points</option><option value="mixed">Mixed · random difficulty</option></select></div>
+    </div>
+    <div class="word-card">
+      <div class="word-label">Secret mathematical term</div>
+      <div class="word masked" id="wordDisplay">WORD HIDDEN</div>
+      <div class="word-note" id="wordMeta">Only the first player should look!</div>
+      <div class="actions" style="justify-content:center">
+        <button class="gold" id="revealBtn">Reveal word to first player</button>
+        <button class="secondary hidden" id="hideBtn">Hide word</button>
+      </div>
+    </div>
+    <div class="status" id="roundStatus"><strong>Ready?</strong> Select a team, then reveal the word to that team's first player. Keep the word hidden from everyone else.</div>
+    <div class="actions">
+      <button class="primary" id="awardBtn" disabled>Correct answer: award points</button>
+      <button class="secondary" id="nextBtn">Next word</button>
+      <button class="ghost" id="resetRoundBtn">Skip / swap word</button>
+    </div>
+    <p class="small">The word's points are set by its difficulty: Easy = 1, Intermediate = 2, Challenge = 3. Award points when the final player gives the correct answer. "Next word" also moves to the next team.</p>
+    <div class="divider"></div>
+    <div class="game-top"><h2 style="margin:0">3. Team scoreboard</h2><span class="small">Use the buttons to adjust points.</span></div>
+    <div class="teams" id="scoreboard" style="margin-top:14px"></div>
+    <div class="actions"><button class="danger" id="endBtn">End game / change teams</button></div>
+  </section>
+  <p class="footer">Teacher tip: project the game, but let only the first player in the selected team view the secret word. No speaking, writing, drawing in the air with numbers or letters, mouthing words or correcting the performance!</p>
+</div>
+<script>
+const WORDS = {
+ easy: [
+  "Parabola","Hypotenuse","Right-angled triangle","Pythagoras' theorem","Gradient","Square root","Exponent","Percentage",
+  "Probability","Scatter plot","Histogram","Outlier","Median","Range","Volume","Surface area","Cylinder","Sphere","Cone","Straight line"
+ ],
+ medium: [
+  "Simultaneous equations","Quadratic equation","Factorisation","Expanding brackets","Index laws","Scientific notation",
+  "Similar triangles","Congruent triangles","Angle of elevation","Angle of depression","Tree diagram","Venn diagram",
+  "Two-way table","Box plot","Interquartile range","Line of best fit","Compound interest","Turning point","Axis of symmetry","x-intercept"
+ ],
+ hard: [
+  "Completing the square","Quadratic formula","Difference of two squares","Perfect square","Surds","Rationalising the denominator",
+  "Exponential growth","Exponential decay","Logarithm","Sine rule","Cosine rule","Conditional probability","Independent events",
+  "Mutually exclusive events","Five-number summary","Bivariate data","Circle theorems","Polynomial","Discriminant","Linear inequality",
+  "Distance formula","Midpoint formula"
+ ]
+};
+const POINTS={easy:1,medium:2,hard:3};
+const LABELS={easy:"Easy",medium:"Intermediate",hard:"Challenge"};
+let teams=[],round=1,currentWord=null,currentDifficulty="medium",revealed=false,awarded=false,used=new Set();
+const $=id=>document.getElementById(id);
+function renderNameInputs(){
+ const n=+$("teamCount").value; $("teamNames").innerHTML="";
+ for(let i=0;i<n;i++){const input=document.createElement("input");input.placeholder=`Team ${i+1} name`;input.value=`Team ${i+1}`;input.maxLength=24;input.setAttribute("aria-label",`Team ${i+1} name`);$("teamNames").appendChild(input)}
+}
+$("teamCount").addEventListener("change",renderNameInputs);renderNameInputs();
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startGame(){
+ const names=[...$("teamNames").querySelectorAll("input")].map((x,i)=>x.value.trim()||`Team ${i+1}`);
+ teams=names.map(name=>({name,score:0}));round=1;used.clear();
+ $("setup").classList.add("hidden");$("game").classList.remove("hidden");
+ $("activeTeam").innerHTML=teams.map((t,i)=>`<option value="${i}">${escapeHtml(t.name)}</option>`).join("");
+ $("roundDifficulty").value=$("difficulty").value;
+ newWord();renderScores();
+}
+function chooseWord(diff){
+ const pool=diff==="mixed"?Object.keys(WORDS).flatMap(d=>WORDS[d].map(w=>({word:w,diff:d}))):WORDS[diff].map(w=>({word:w,diff}));
+ let available=pool.filter(x=>!used.has(x.word));
+ if(!available.length){pool.forEach(x=>used.delete(x.word));available=pool}
+ const item=available[Math.floor(Math.random()*available.length)];used.add(item.word);return item;
+}
+function newWord(){
+ currentWord=chooseWord($("roundDifficulty").value);currentDifficulty=currentWord.diff;revealed=false;awarded=false;
+ $("wordDisplay").textContent="WORD HIDDEN";$("wordDisplay").className="word masked";
+ $("wordMeta").textContent=`${LABELS[currentDifficulty]} · ${POINTS[currentDifficulty]} point${POINTS[currentDifficulty]>1?"s":""}`;
+ $("revealBtn").textContent="Reveal word to first player";
+ $("revealBtn").classList.remove("hidden");$("hideBtn").classList.add("hidden");
+ $("awardBtn").disabled=true;
+ $("roundStatus").innerHTML=`<strong>${escapeHtml(teams[+$("activeTeam").value].name)}, ready?</strong> Reveal the word to your first player only. Keep it hidden from everyone else.`;
+ $("roundLabel").textContent=`ROUND ${round}`;
+ renderScores();
+}
+function reveal(){
+ revealed=true;$("wordDisplay").textContent=currentWord.word;$("wordDisplay").className="word";
+ $("revealBtn").classList.add("hidden");$("hideBtn").classList.remove("hidden");
+ $("roundStatus").innerHTML="<strong>Word revealed.</strong> Give the first player time to memorise it, then hide it before the acting chain begins.";
+ if(!awarded)$("awardBtn").disabled=false;
+}
+function hide(){
+ $("wordDisplay").textContent="WORD HIDDEN";$("wordDisplay").className="word masked";
+ $("hideBtn").classList.add("hidden");$("revealBtn").classList.remove("hidden");$("revealBtn").textContent="Show word again";
+ $("roundStatus").innerHTML="<strong>Word hidden.</strong> Pass the action down the line. The last player gives the final answer.";
+}
+function renderScores(){
+ const active=+$("activeTeam").value;const pts=POINTS[currentDifficulty];
+ $("scoreboard").innerHTML="";
+ teams.forEach((t,i)=>{
+  const div=document.createElement("div");div.className="team"+(i===active?" active":"");
+  div.innerHTML=`<div class="team-head"><span class="team-name">${escapeHtml(t.name)}</span><span class="score">${t.score}</span></div><div class="small">points</div><div class="team-buttons"><button class="secondary" data-add="${i}" data-amt="1">+1</button>${pts>1?`<button class="secondary" data-add="${i}" data-amt="${pts}">+${pts}</button>`:""}<button class="ghost" data-sub="${i}">−1</button></div>`;
+  $("scoreboard").appendChild(div);
+ });
+ $("scoreboard").querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{teams[+b.dataset.add].score+=+b.dataset.amt;renderScores()}));
+ $("scoreboard").querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.sub;teams[i].score=Math.max(0,teams[i].score-1);renderScores()}));
+}
+$("startBtn").addEventListener("click",startGame);
+$("revealBtn").addEventListener("click",reveal);
+$("hideBtn").addEventListener("click",hide);
+$("awardBtn").addEventListener("click",()=>{
+ if(!revealed||awarded)return;
+ const i=+$("activeTeam").value;teams[i].score+=POINTS[currentDifficulty];awarded=true;
+ $("roundStatus").innerHTML=`<strong>${escapeHtml(teams[i].name)} awarded ${POINTS[currentDifficulty]} point${POINTS[currentDifficulty]>1?"s":""}!</strong> The correct answer was “${escapeHtml(currentWord.word)}”.`;
+ $("awardBtn").disabled=true;renderScores();
+});
+$("nextBtn").addEventListener("click",()=>{round++;$("activeTeam").value=String((+$("activeTeam").value+1)%teams.length);newWord();});
+$("resetRoundBtn").addEventListener("click",newWord);
+$("roundDifficulty").addEventListener("change",newWord);
+$("activeTeam").addEventListener("change",()=>{renderScores();$("roundStatus").innerHTML=`<strong>${escapeHtml(teams[+$("activeTeam").value].name)}</strong> is up next. Reveal the word only to the first player.`});
+$("endBtn").addEventListener("click",()=>{if(confirm("End this game and return to team setup? Scores will be cleared.")){$("game").classList.add("hidden");$("setup").classList.remove("hidden")}});
+</script>
+</body>
+</html>
